@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell" id="app">
+    <header class="topbar">
+      <a class="topbar__brand" href="#" aria-label="PageWise home">
+        <img class="topbar__mark" src="icons/icon.svg" width="28" height="28" alt="" />
+        <span class="topbar__title">PageWise</span>
+      </a>
+      <div class="topbar__tools">
+        <button type="button" class="topbar__btn" id="btnNewChat">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>
+          New chat
+        </button>
+        <button type="button" class="topbar__btn topbar__btn--square" id="btnSettings" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="2.25"/><path d="M9 1.5v1.5M9 15v1.5M2.86 2.86l1.06 1.06M14.08 14.08l1.06 1.06M1.5 9h1.5M15 9h1.5M2.86 15.14l1.06-1.06M14.08 3.92l1.06-1.06"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <main class="conversation" id="conversation">
+        <section class="hero" id="welcomeState">
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__particles">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="hero__halo"></div>
+            <div class="hero__orb">
+              <div class="hero__orb-surface"></div>
+            </div>
+          </div>
+          <h1 class="hero__headline">Ask anything about this page</h1>
+          <p class="hero__copy">Get instant insights and answers from the website you're currently viewing.</p>
+          <div class="hero__chips" id="suggestedChips">
+            <button type="button" class="chip" data-prompt="Summarize this page">Summarize this page</button>
+            <button type="button" class="chip" data-prompt="What is this website about?">What is this site about?</button>
+            <button type="button" class="chip" data-prompt="Extract the key points">Extract key points</button>
+            <button type="button" class="chip" data-prompt="Explain in simple terms">Explain simply</button>
+          </div>
+        </section>
+
+        <section class="thread hidden" id="chatArea" aria-live="polite">
+          <div class="thread__viewport" id="messages"></div>
+          <div class="thread__status hidden" id="typingIndicator" aria-label="PageWise is responding">
+            <div class="thread__status-inner">
+              <span class="pulse-dot"></span>
+              <span class="pulse-dot"></span>
+              <span class="pulse-dot"></span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="composer" id="composer">
+        <div class="composer__shell">
+          <div class="composer__field">
+            <textarea
+              id="messageInput"
+              class="composer__textarea"
+              rows="1"
+              placeholder="Ask anything…"
+              aria-label="Message"
+            ></textarea>
+            <button type="button" class="composer__submit" id="btnSend" aria-label="Send message" disabled>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M6 8l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="settingsBackdrop" aria-hidden="true"></div>
+  <dialog class="drawer hidden" id="settingsSheet" aria-labelledby="settingsTitle">
+    <div class="drawer__bar">
+      <h2 class="drawer__title" id="settingsTitle">Settings</h2>
+      <button type="button" class="drawer__dismiss" id="btnCloseSettings" aria-label="Close">×</button>
+    </div>
+    <div class="drawer__content">
+      <label class="drawer__row">
+        <span>Include page context</span>
+        <input type="checkbox" checked class="switch" id="toggleContext" />
+      </label>
+      <label class="drawer__row">
+        <span>Stream responses</span>
+        <input type="checkbox" checked class="switch" id="toggleStream" />
+      </label>
+    </div>
+  </dialog>
+
+  <div class="snackbar hidden" id="toast" role="status"></div>
+
+  <script src="markdown.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

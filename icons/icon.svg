@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="PageWise">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0abfc"/>
+      <stop offset="28%" stop-color="#c084fc"/>
+      <stop offset="52%" stop-color="#8b5cf6"/>
+      <stop offset="78%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ede9fe" stop-opacity="0.88"/>
+    </linearGradient>
+    <filter id="markShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#312e81" flood-opacity="0.35"/>
+    </filter>
+    <filter id="sparkleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="squircle">
+      <rect width="512" height="512" rx="112" ry="112"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#bgGlow)"/>
+
+    <!-- starry dust -->
+    <g fill="#ffffff" opacity="0.9">
+      <circle cx="72" cy="88" r="2.2" opacity="0.55"/>
+      <circle cx="118" cy="64" r="1.4" opacity="0.4"/>
+      <circle cx="168" cy="96" r="1.8" opacity="0.5"/>
+      <circle cx="44" cy="156" r="1.2" opacity="0.35"/>
+      <circle cx="92" cy="198" r="2" opacity="0.6"/>
+      <circle cx="56" cy="248" r="1.5" opacity="0.45"/>
+      <circle cx="84" cy="312" r="1.3" opacity="0.4"/>
+      <circle cx="128" cy="368" r="2.1" opacity="0.55"/>
+      <circle cx="64" cy="404" r="1.6" opacity="0.5"/>
+      <circle cx="148" cy="432" r="1.2" opacity="0.35"/>
+      <circle cx="196" cy="72" r="1.5" opacity="0.45"/>
+      <circle cx="248" cy="52" r="2" opacity="0.5"/>
+      <circle cx="312" cy="76" r="1.3" opacity="0.4"/>
+      <circle cx="368" cy="48" r="1.8" opacity="0.55"/>
+      <circle cx="420" cy="92" r="1.4" opacity="0.4"/>
+      <circle cx="456" cy="136" r="2.2" opacity="0.6"/>
+      <circle cx="472" cy="196" r="1.5" opacity="0.45"/>
+      <circle cx="444" cy="248" r="1.2" opacity="0.35"/>
+      <circle cx="468" cy="304" r="1.8" opacity="0.5"/>
+      <circle cx="432" cy="360" r="2" opacity="0.55"/>
+      <circle cx="476" cy="412" r="1.3" opacity="0.4"/>
+      <circle cx="404" cy="448" r="1.6" opacity="0.5"/>
+      <circle cx="348" cy="468" r="2.1" opacity="0.55"/>
+      <circle cx="288" cy="456" r="1.4" opacity="0.4"/>
+      <circle cx="224" cy="472" r="1.8" opacity="0.5"/>
+      <circle cx="168" cy="456" r="1.2" opacity="0.35"/>
+      <circle cx="388" cy="168" r="1.5" opacity="0.45"/>
+      <circle cx="352" cy="212" r="1.2" opacity="0.35"/>
+      <circle cx="412" cy="288" r="1.4" opacity="0.4"/>
+      <circle cx="108" cy="288" r="1.6" opacity="0.5"/>
+      <circle cx="256" cy="120" r="1.3" opacity="0.4"/>
+      <circle cx="296" cy="392" r="1.5" opacity="0.45"/>
+    </g>
+
+    <!-- sparkles -->
+    <g fill="#ffffff" filter="url(#sparkleGlow)">
+      <path d="M348 118 L352 128 L362 132 L352 136 L348 146 L344 136 L334 132 L344 128 Z" opacity="0.95"/>
+      <path d="M132 168 L134 174 L140 176 L134 178 L132 184 L130 178 L124 176 L130 174 Z" opacity="0.75"/>
+      <path d="M372 248 L374 254 L380 256 L374 258 L372 264 L370 258 L364 256 L370 254 Z" opacity="0.7"/>
+      <path d="M148 328 L150 334 L156 336 L150 338 L148 344 L146 338 L140 336 L146 334 Z" opacity="0.65"/>
+      <path d="M388 368 L390 374 L396 376 L390 378 L388 384 L386 378 L380 376 L386 374 Z" opacity="0.6"/>
+    </g>
+
+    <!-- document + speech bubble mark (scaled large) -->
+    <g filter="url(#markShadow)" transform="translate(256 272) scale(1.28)">
+      <g transform="translate(-106 -118)">
+        <path
+          fill="#ffffff"
+          d="M 28 16
+             H 184
+             Q 200 16 200 32
+             V 168
+             Q 200 184 184 184
+             H 76
+             L 8 220
+             L 28 184
+             H 28
+             Q 12 184 12 168
+             V 32
+             Q 12 16 28 16 Z"/>
+        <path fill="url(#fold)" d="M 184 16 L 200 32 V 16 Z"/>
+        <rect x="44" y="58" width="76" height="12" rx="6" fill="#ddd6fe"/>
+        <rect x="44" y="86" width="96" height="12" rx="6" fill="#e9d5ff"/>
+      </g>
+    </g>
+  </g>
+</svg>
